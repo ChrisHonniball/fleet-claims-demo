@@ -1,0 +1,134 @@
+<a routerLink="/claims" class="text-sm font-medium text-blue-700 hover:underline"
+  >&larr; All claims</a
+>
+
+@if (claim.hasValue()) {
+  @let c = claim.value();
+  <div class="mt-3 flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-2xl font-semibold text-slate-900">{{ c.claimNumber }}</h1>
+        <app-status-badge [status]="c.status" />
+        @if (c.atFault) {
+          <span class="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-red-800"
+            >At fault</span
+          >
+        }
+      </div>
+      <p class="mt-1 text-slate-600">
+        {{ c.vehicle.description }}, unit {{ c.vehicle.unitNumber }}. Reported
+        {{ c.reportedAt | date: 'MMM d, y' }}.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      @if (canAssign()) {
+        <button
+          type="button"
+          class="rounded bg-blue-700 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800"
+          (click)="openAssign()"
+        >
+          Assign repair vendor
+        </button>
+      }
+      @for (next of advanceOptions(); track next) {
+        <button
+          type="button"
+          class="rounded border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-50"
+          [disabled]="busy()"
+          (click)="advance(next)"
+        >
+          Move to {{ labels[next] }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (actionError() && !assigning()) {
+    <p role="alert" class="mt-4 rounded bg-red-50 px-4 py-3 text-sm text-red-800">
+      {{ actionError() }}
+    </p>
+  }
+
+  <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+    <div class="flex flex-col gap-6">
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Incident</h2>
+        <p class="mt-3 text-slate-800">{{ c.description }}</p>
+        <dl class="mt-4 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
+          <div>
+            <dt class="text-slate-500">Occurred</dt>
+            <dd class="font-medium text-slate-900">
+              {{ c.incidentDate | date: 'MMM d, y, h:mm a' }}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-slate-500">Location</dt>
+            <dd class="font-medium text-slate-900">{{ c.location }}</dd>
+          </div>
+          <div>
+            <dt class="text-slate-500">Estimated cost</dt>
+            <dd class="font-medium text-slate-900">{{ c.estimatedCost | currency: 'USD' }}</dd>
+          </div>
+          <div>
+            <dt class="text-slate-500">Police report</dt>
+            <dd class="font-medium text-slate-900">{{ c.policeReportNumber ?? 'None filed' }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="grid gap-6 sm:grid-cols-3">
+        <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Vehicle</h2>
+          <p class="mt-3 font-medium text-slate-900">{{ c.vehicle.description }}</p>
+          <p class="text-sm text-slate-600">Unit {{ c.vehicle.unitNumber }}</p>
+          <p class="text-sm text-slate-600">Plate {{ c.vehicle.licensePlate }}</p>
+          <p class="break-all text-xs text-slate-500">VIN {{ c.vehicle.vin }}</p>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Driver</h2>
+          <p class="mt-3 font-medium text-slate-900">{{ c.driver.fullName }}</p>
+          <p class="text-sm text-slate-600">{{ c.driver.phone }}</p>
+          <p class="break-all text-sm text-slate-600">{{ c.driver.email }}</p>
+        </div>
+        <div class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">
+            Repair vendor
+          </h2>
+          @if (c.vendor) {
+            <p class="mt-3 font-medium text-slate-900">{{ c.vendor.name }}</p>
+            <p class="text-sm text-slate-600">{{ c.vendor.city }}</p>
+            <p class="text-sm text-slate-600">{{ c.vendor.specialty }}</p>
+            <p class="text-sm text-slate-600">{{ c.vendor.phone }}</p>
+          } @else {
+            <p class="mt-3 text-sm text-slate-500">Not assigned yet.</p>
+          }
+        </div>
+      </section>
+    </div>
+
+    <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Status timeline</h2>
+      <div class="mt-4">
+        <app-claim-timeline [entries]="c.timeline" />
+      </div>
+    </section>
+  </div>
+
+  @if (assigning()) {
+    <app-assign-vendor-dialog
+      [claimNumber]="c.claimNumber"
+      [vendors]="vendors()"
+      [busy]="busy()"
+      [error]="actionError()"
+      (confirmed)="assignVendor($event)"
+      (cancelled)="closeAssign()"
+    />
+  }
+} @else if (claim.status() === 'error') {
+  <div role="alert" class="mt-4 rounded border border-red-200 bg-red-50 p-6 text-red-900">
+    Could not load this claim. It may not exist.
+  </div>
+} @else {
+  <p class="mt-4 rounded border border-slate-200 bg-white p-6 text-slate-600">Loading claim...</p>
+}

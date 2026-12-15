@@ -1,0 +1,149 @@
+<a routerLink="/claims" class="text-sm font-medium text-blue-700 hover:underline"
+  >&larr; All claims</a
+>
+
+<div class="mx-auto mt-3 max-w-3xl">
+  <h1 class="text-2xl font-semibold text-slate-900">Report an accident</h1>
+  <p class="mt-1 text-sm text-slate-600">
+    This creates a new claim in the Reported status. A claims adjuster then assigns a repair vendor.
+  </p>
+
+  <form
+    [formRoot]="claimForm"
+    class="mt-6 flex flex-col gap-5 rounded-lg border border-slate-200 bg-white p-6 shadow-sm"
+  >
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="vehicle" class="block text-sm font-medium text-slate-800">Vehicle</label>
+        <select
+          id="vehicle"
+          [formField]="claimForm.vehicleId"
+          class="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2"
+        >
+          <option value="">Select a vehicle</option>
+          @for (v of vehicles(); track v.id) {
+            <option [value]="v.id">{{ v.unitNumber }} - {{ v.description }}</option>
+          }
+        </select>
+        <app-field-errors [field]="claimForm.vehicleId" />
+      </div>
+
+      <div>
+        <label for="driver" class="block text-sm font-medium text-slate-800">Driver</label>
+        <select
+          id="driver"
+          [formField]="claimForm.driverId"
+          class="mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2"
+        >
+          <option value="">Select a driver</option>
+          @for (d of drivers(); track d.id) {
+            <option [value]="d.id">{{ d.fullName }}</option>
+          }
+        </select>
+        <app-field-errors [field]="claimForm.driverId" />
+      </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="incident-date" class="block text-sm font-medium text-slate-800"
+          >Date and time of accident</label
+        >
+        <input
+          id="incident-date"
+          type="datetime-local"
+          [formField]="claimForm.incidentDate"
+          class="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+        />
+        <app-field-errors [field]="claimForm.incidentDate" />
+      </div>
+
+      <div>
+        <label for="location" class="block text-sm font-medium text-slate-800">Location</label>
+        <input
+          id="location"
+          type="text"
+          autocomplete="off"
+          placeholder="Street, intersection or highway exit"
+          [formField]="claimForm.location"
+          class="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+        />
+        <app-field-errors [field]="claimForm.location" />
+      </div>
+    </div>
+
+    <div>
+      <label for="description" class="block text-sm font-medium text-slate-800"
+        >What happened</label
+      >
+      <textarea
+        id="description"
+        rows="4"
+        [formField]="claimForm.description"
+        class="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+      ></textarea>
+      <app-field-errors [field]="claimForm.description" />
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="cost" class="block text-sm font-medium text-slate-800"
+          >Estimated damage (USD)</label
+        >
+        <input
+          id="cost"
+          type="number"
+          inputmode="decimal"
+          [formField]="claimForm.estimatedCost"
+          class="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+        />
+        <app-field-errors [field]="claimForm.estimatedCost" />
+      </div>
+
+      <div>
+        <label for="police" class="block text-sm font-medium text-slate-800">
+          Police report number <span class="font-normal text-slate-500">(optional)</span>
+        </label>
+        <input
+          id="police"
+          type="text"
+          autocomplete="off"
+          [formField]="claimForm.policeReportNumber"
+          class="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+        />
+        <app-field-errors [field]="claimForm.policeReportNumber" />
+      </div>
+    </div>
+
+    <label class="flex items-start gap-3">
+      <input type="checkbox" [formField]="claimForm.atFault" class="mt-1" />
+      <span>
+        <span class="block text-sm font-medium text-slate-800">Our driver was at fault</span>
+        <span class="block text-sm text-slate-500">
+          At-fault claims skip subrogation, because there is no other party to recover cost from.
+        </span>
+      </span>
+    </label>
+
+    @if (submitError()) {
+      <p role="alert" class="rounded bg-red-50 px-4 py-3 text-sm text-red-800">
+        {{ submitError() }}
+      </p>
+    }
+
+    <div class="flex items-center justify-end gap-3 border-t border-slate-200 pt-5">
+      <a
+        routerLink="/claims"
+        class="rounded px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+        >Cancel</a
+      >
+      <button
+        type="submit"
+        class="rounded bg-slate-900 px-5 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50"
+        [disabled]="claimForm().submitting()"
+      >
+        {{ claimForm().submitting() ? 'Submitting...' : 'Submit claim' }}
+      </button>
+    </div>
+  </form>
+</div>

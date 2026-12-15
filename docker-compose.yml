@@ -1,0 +1,35 @@
+name: fleet-claims
+
+# `docker compose up --build` starts SQL Server and the app (API + UI) on http://localhost:8080.
+# The SQL Server password below is a throwaway demo value; the database is only published
+# on 127.0.0.1. Override with SA_PASSWORD in your shell or a .env file if you prefer.
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64 # SQL Server has no arm64 image; Docker Desktop emulates it on Apple silicon.
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:-Fleet_Demo_2026!}
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" -b -o /dev/null
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Default: Server=db;Database=FleetClaims;User Id=sa;Password=${SA_PASSWORD:-Fleet_Demo_2026!};TrustServerCertificate=True
+    ports:
+      - "8080:8080"
+
+volumes:
+  sqldata:

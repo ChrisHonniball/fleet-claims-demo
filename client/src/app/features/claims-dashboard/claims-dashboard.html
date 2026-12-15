@@ -1,0 +1,131 @@
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Claims dashboard</h1>
+    <p class="mt-1 text-sm text-slate-600">
+      @if (claims.hasValue()) {
+        {{ all().length }} claims. Open exposure
+        <strong class="text-slate-900">{{
+          openExposure() | currency: 'USD' : 'symbol' : '1.0-0'
+        }}</strong>
+      } @else {
+        Fleet accident claims by status.
+      }
+    </p>
+  </div>
+  <a
+    routerLink="/claims/new"
+    class="rounded bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+    >Report an accident</a
+  >
+</div>
+
+<nav class="mt-5 flex flex-wrap gap-2" aria-label="Filter claims by status">
+  <a
+    routerLink="/claims"
+    class="rounded-full px-4 py-1.5 text-sm font-medium ring-1 ring-inset"
+    [class]="
+      selected() === null
+        ? 'bg-slate-900 text-white ring-slate-900'
+        : 'bg-white text-slate-700 ring-slate-300 hover:bg-slate-50'
+    "
+    [attr.aria-current]="selected() === null ? 'page' : null"
+  >
+    All
+    <span class="ml-1 opacity-70">{{ all().length }}</span>
+  </a>
+  @for (s of statuses; track s) {
+    <a
+      routerLink="/claims"
+      [queryParams]="{ status: s }"
+      class="rounded-full px-4 py-1.5 text-sm font-medium ring-1 ring-inset"
+      [class]="
+        selected() === s
+          ? 'bg-slate-900 text-white ring-slate-900'
+          : 'bg-white text-slate-700 ring-slate-300 hover:bg-slate-50'
+      "
+      [attr.aria-current]="selected() === s ? 'page' : null"
+    >
+      {{ labels[s] }}
+      <span class="ml-1 opacity-70">{{ counts()[s] }}</span>
+    </a>
+  }
+</nav>
+
+<section class="mt-5" aria-live="polite">
+  @switch (claims.status()) {
+    @case ('loading') {
+      <p class="rounded border border-slate-200 bg-white p-6 text-slate-600">Loading claims...</p>
+    }
+    @case ('error') {
+      <div role="alert" class="rounded border border-red-200 bg-red-50 p-6 text-red-900">
+        Could not load claims. Is the API running?
+        <button type="button" class="ml-2 font-medium underline" (click)="claims.reload()">
+          Try again
+        </button>
+      </div>
+    }
+    @default {
+      @if (visible().length === 0) {
+        <p class="rounded border border-slate-200 bg-white p-6 text-slate-600">
+          No claims with this status.
+        </p>
+      } @else {
+        <ul class="flex flex-col gap-3">
+          @for (claim of visible(); track claim.id) {
+            <li>
+              <a
+                [routerLink]="['/claims', claim.id]"
+                class="group flex w-full flex-col gap-3 overflow-hidden rounded-lg border border-slate-200 bg-white pr-4 shadow-sm transition hover:border-slate-400 hover:shadow md:grid md:grid-cols-[6px_minmax(11rem,1.1fr)_minmax(12rem,1.4fr)_minmax(10rem,1fr)_minmax(12rem,1.4fr)_minmax(9rem,1fr)_7rem] md:items-center md:gap-5"
+              >
+                <span
+                  class="h-1.5 w-full md:h-full md:w-1.5"
+                  [class]="styles[claim.status].accent"
+                  aria-hidden="true"
+                ></span>
+
+                <div class="px-4 md:px-0">
+                  <div class="font-semibold text-slate-900 group-hover:underline">
+                    {{ claim.claimNumber }}
+                  </div>
+                  <div class="mt-1"><app-status-badge [status]="claim.status" /></div>
+                </div>
+
+                <div class="px-4 md:px-0">
+                  <div class="font-medium text-slate-900">Unit {{ claim.vehicle.unitNumber }}</div>
+                  <div class="text-sm text-slate-600">{{ claim.vehicle.description }}</div>
+                </div>
+
+                <div class="px-4 md:px-0">
+                  <div class="text-sm font-medium text-slate-900">{{ claim.driver.fullName }}</div>
+                  <div class="text-sm text-slate-600">
+                    {{ claim.incidentDate | date: 'MMM d, y' }}
+                    @if (claim.atFault) {
+                      <span class="ml-1 font-medium text-red-700">At fault</span>
+                    }
+                  </div>
+                </div>
+
+                <div class="px-4 text-sm text-slate-700 md:px-0">{{ claim.location }}</div>
+
+                <div class="px-4 text-sm md:px-0">
+                  @if (claim.vendor) {
+                    <div class="font-medium text-slate-900">{{ claim.vendor.name }}</div>
+                    <div class="text-slate-600">{{ claim.vendor.city }}</div>
+                  } @else {
+                    <span class="text-slate-500">No vendor yet</span>
+                  }
+                </div>
+
+                <div
+                  class="px-4 pb-3 text-left font-semibold text-slate-900 md:px-0 md:pb-0 md:text-right"
+                >
+                  {{ claim.estimatedCost | currency: 'USD' : 'symbol' : '1.0-0' }}
+                </div>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+</section>
