@@ -5,22 +5,24 @@ export const routes: Routes = [
   {
     path: 'claims',
     title: 'Claims dashboard | Fleet Claims',
-    loadComponent: () => import('./claims/page').then((m) => m.ClaimsDashboard),
+    loadComponent: () =>
+      import('./features/claims-dashboard/claims-dashboard').then((m) => m.ClaimsDashboard),
   },
   {
     // Must stay above ':id' so "new" is not treated as a claim id.
     path: 'claims/new',
     title: 'Report an accident | Fleet Claims',
-    loadComponent: () => import('./claims/new/page').then((m) => m.AccidentIntake),
+    loadComponent: () =>
+      import('./features/accident-intake/accident-intake').then((m) => m.AccidentIntake),
   },
   {
     path: 'claims/:id',
     title: 'Claim detail | Fleet Claims',
-    loadComponent: () => import('./claims/[id]/page').then((m) => m.ClaimDetail),
+    loadComponent: () => import('./features/claim-detail/claim-detail').then((m) => m.ClaimDetail),
   },
   {
     path: '**',
     title: 'Not found | Fleet Claims',
-    loadComponent: () => import('./not-found').then((m) => m.NotFound),
+    loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
   },
 ];

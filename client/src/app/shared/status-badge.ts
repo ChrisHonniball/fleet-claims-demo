@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { ClaimStatus, STATUS_LABELS } from '../lib/models';
+import { ClaimStatus, STATUS_LABELS } from '../core/models';
 
 /** Tailwind classes per status. Full class names so the Tailwind scanner can see them. */
 export const STATUS_STYLES: Record<ClaimStatus, { badge: string; accent: string }> = {

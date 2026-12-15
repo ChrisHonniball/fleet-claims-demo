@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { makeSummary } from '../../testing/fixtures';
-import { ClaimsApi } from '../lib/claims-api';
-import { ClaimSummary } from '../lib/models';
-import { ClaimsDashboard } from './page';
+import { makeSummary } from '../../../testing/fixtures';
+import { ClaimsApi } from '../../core/claims-api';
+import { ClaimSummary } from '../../core/models';
+import { ClaimsDashboard } from './claims-dashboard';
 
 const claims: ClaimSummary[] = [
   makeSummary({ id: 1, claimNumber: 'CLM-2026-00001', status: 'Reported', estimatedCost: 1000 }),

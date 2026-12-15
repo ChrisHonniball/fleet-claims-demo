@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { STATUS_LABELS, TimelineEntry } from '../lib/models';
+import { STATUS_LABELS, TimelineEntry } from '../core/models';
 import { STATUS_STYLES } from './status-badge';
 
 @Component({

@@ -7,7 +7,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Vendor } from '../../lib/models';
+import { Vendor } from '../../core/models';
 
 /**
  * Confirmation modal for assigning a repair vendor. Uses the native <dialog> element, so the

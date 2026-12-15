@@ -2,8 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { driver, makeDetail, vehicle } from '../../../testing/fixtures';
-import { ClaimsApi, LookupsApi } from '../../lib/claims-api';
-import { AccidentIntake } from './page';
+import { ClaimsApi, LookupsApi } from '../../core/claims-api';
+import { AccidentIntake } from './accident-intake';
 
 function setup() {
   const create = vi.fn(() => of(makeDetail({ id: 42 })));

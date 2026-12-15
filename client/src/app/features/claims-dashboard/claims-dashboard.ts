@@ -2,14 +2,14 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { ClaimsApi } from '../lib/claims-api';
-import { CLAIM_STATUSES, ClaimStatus, STATUS_LABELS } from '../lib/models';
-import { STATUS_STYLES, StatusBadge } from '../components/status-badge';
+import { ClaimsApi } from '../../core/claims-api';
+import { CLAIM_STATUSES, ClaimStatus, STATUS_LABELS } from '../../core/models';
+import { STATUS_STYLES, StatusBadge } from '../../shared/status-badge';
 
 @Component({
   selector: 'app-claims-dashboard',
   imports: [RouterLink, StatusBadge, CurrencyPipe, DatePipe],
-  templateUrl: './page.html',
+  templateUrl: './claims-dashboard.html',
 })
 export class ClaimsDashboard {
   private readonly api = inject(ClaimsApi);
