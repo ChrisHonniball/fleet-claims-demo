@@ -75,10 +75,10 @@
             <li>
               <a
                 [routerLink]="['/claims', claim.id]"
-                class="group flex w-full flex-col gap-3 overflow-hidden rounded-lg border border-slate-200 bg-white pr-4 shadow-sm transition hover:border-slate-400 hover:shadow md:grid md:grid-cols-[6px_minmax(11rem,1.1fr)_minmax(12rem,1.4fr)_minmax(10rem,1fr)_minmax(12rem,1.4fr)_minmax(9rem,1fr)_7rem] md:items-center md:gap-5"
+                class="group flex w-full flex-col gap-3 overflow-hidden rounded-lg border border-slate-200 bg-white pr-4 pb-3 shadow-sm md:py-5 transition hover:border-slate-400 hover:shadow md:grid md:grid-cols-[6px_minmax(11rem,1.1fr)_minmax(12rem,1.4fr)_minmax(10rem,1fr)_minmax(12rem,1.4fr)_minmax(9rem,1fr)_7rem] md:items-center md:gap-5"
               >
                 <span
-                  class="h-1.5 w-full md:h-full md:w-1.5"
+                  class="h-1.5 w-full md:-my-5 md:h-auto md:self-stretch md:w-1.5"
                   [class]="styles[claim.status].accent"
                   aria-hidden="true"
                 ></span>
@@ -116,9 +116,7 @@
                   }
                 </div>
 
-                <div
-                  class="px-4 pb-3 text-left font-semibold text-slate-900 md:px-0 md:pb-0 md:text-right"
-                >
+                <div class="px-4 text-left font-semibold text-slate-900 md:px-0 md:text-right">
                   {{ claim.estimatedCost | currency: 'USD' : 'symbol' : '1.0-0' }}
                 </div>
               </a>
