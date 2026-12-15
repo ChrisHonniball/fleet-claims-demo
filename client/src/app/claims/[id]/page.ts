@@ -3,17 +3,17 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
-import { ClaimsApi, LookupsApi } from '../../core/claims-api';
-import { apiErrorMessage } from '../../core/api-error';
-import { ClaimDetail as ClaimDetailModel, ClaimStatus, STATUS_LABELS } from '../../core/models';
-import { ClaimTimeline } from '../../shared/claim-timeline';
-import { StatusBadge } from '../../shared/status-badge';
+import { ClaimsApi, LookupsApi } from '../../lib/claims-api';
+import { apiErrorMessage } from '../../lib/api-error';
+import { ClaimDetail as ClaimDetailModel, ClaimStatus, STATUS_LABELS } from '../../lib/models';
+import { ClaimTimeline } from '../../components/claim-timeline';
+import { StatusBadge } from '../../components/status-badge';
 import { AssignVendorDialog } from './assign-vendor-dialog';
 
 @Component({
   selector: 'app-claim-detail',
   imports: [RouterLink, StatusBadge, ClaimTimeline, AssignVendorDialog, CurrencyPipe, DatePipe],
-  templateUrl: './claim-detail.html',
+  templateUrl: './page.html',
 })
 export class ClaimDetail {
   private readonly api = inject(ClaimsApi);

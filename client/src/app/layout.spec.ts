@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { App } from './app';
+import { RootLayout } from './layout';
 
-describe('App', () => {
+describe('RootLayout', () => {
   it('renders the shell with navigation', async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
-    const fixture = TestBed.createComponent(App);
+    const fixture = TestBed.createComponent(RootLayout);
     await fixture.whenStable();
 
     const el = fixture.nativeElement as HTMLElement;

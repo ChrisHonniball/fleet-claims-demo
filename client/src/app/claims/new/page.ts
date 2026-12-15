@@ -12,9 +12,9 @@ import {
 } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { apiErrorMessage } from '../../core/api-error';
-import { ClaimsApi, LookupsApi } from '../../core/claims-api';
-import { FieldErrors } from '../../shared/field-errors';
+import { apiErrorMessage } from '../../lib/api-error';
+import { ClaimsApi, LookupsApi } from '../../lib/claims-api';
+import { FieldErrors } from '../../components/field-errors';
 
 interface IntakeModel {
   vehicleId: string;
@@ -36,7 +36,7 @@ export function toLocalInputValue(date: Date): string {
 @Component({
   selector: 'app-accident-intake',
   imports: [FormField, FormRoot, FieldErrors, RouterLink],
-  templateUrl: './accident-intake.html',
+  templateUrl: './page.html',
 })
 export class AccidentIntake {
   private readonly api = inject(ClaimsApi);

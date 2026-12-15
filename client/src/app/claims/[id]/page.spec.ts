@@ -2,9 +2,9 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { makeDetail, vendors } from '../../../testing/fixtures';
-import { ClaimsApi, LookupsApi } from '../../core/claims-api';
-import { ClaimDetail as ClaimDetailModel } from '../../core/models';
-import { ClaimDetail } from './claim-detail';
+import { ClaimsApi, LookupsApi } from '../../lib/claims-api';
+import { ClaimDetail as ClaimDetailModel } from '../../lib/models';
+import { ClaimDetail } from './page';
 
 // jsdom has no <dialog> modal support, so give it the minimum the component calls.
 beforeAll(() => {
