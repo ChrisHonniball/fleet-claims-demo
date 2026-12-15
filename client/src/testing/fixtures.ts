@@ -1,4 +1,4 @@
-import { ClaimDetail, ClaimSummary, Driver, Vehicle, Vendor } from '../app/core/models';
+import { ClaimDetail, ClaimSummary, Driver, Vehicle, Vendor } from '../app/lib/models';
 
 export const vehicle: Vehicle = {
   id: 1,

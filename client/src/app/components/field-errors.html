@@ -1,0 +1,8 @@
+@let state = field()();
+@if (state.touched() && state.invalid()) {
+  <ul class="mt-1 text-sm text-red-700" role="alert">
+    @for (error of state.errors(); track error.kind) {
+      <li>{{ error.message }}</li>
+    }
+  </ul>
+}

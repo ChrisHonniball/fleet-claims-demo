@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { ClaimStatus, STATUS_LABELS } from '../core/models';
+import { ClaimStatus, STATUS_LABELS } from '../lib/models';
 
 /** Tailwind classes per status. Full class names so the Tailwind scanner can see them. */
 export const STATUS_STYLES: Record<ClaimStatus, { badge: string; accent: string }> = {
@@ -12,11 +12,7 @@ export const STATUS_STYLES: Record<ClaimStatus, { badge: string; accent: string 
 
 @Component({
   selector: 'app-status-badge',
-  template: `<span
-    class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset"
-    [class]="styles()"
-    >{{ label() }}</span
-  >`,
+  templateUrl: './status-badge.html',
 })
 export class StatusBadge {
   readonly status = input.required<ClaimStatus>();
