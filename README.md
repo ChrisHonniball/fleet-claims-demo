@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ChrisHonniball/fleet-claims-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/ChrisHonniball/fleet-claims-demo/actions/workflows/ci.yml)
 
-A small, working accident intake and claims management app for a fleet operator, built on the stack Fleet Response uses: **Angular 22, ASP.NET Core (.NET 10), Entity Framework Core and SQL Server**. It is a portfolio piece, not a product. Every vehicle, driver, repair shop and claim in it is fictional.
+A small, working accident intake and claims management app for a fleet operator, built on the stack Fleet Response (only deduced from the job posting) uses: **Angular 22, ASP.NET Core (.NET 10), Entity Framework Core and SQL Server**. It is a portfolio piece, not a product. Every vehicle, driver, repair shop and claim in it is fictional.
 
 ## Run it on a workstation (one command)
 
